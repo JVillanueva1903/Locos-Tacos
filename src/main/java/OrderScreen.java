@@ -22,17 +22,19 @@ public class OrderScreen {
     }
 
     public void addTaco() {
-        System.out.println("Adding a taco to the order...");
 
-        Taco taco = new Taco(
-                "Soft Shell",
-                "Regular",
-                false
-        );
+        Taco taco = new Taco();
+
+        taco.chooseItemType();
+        taco.chooseMeat();
+
+        if (!taco.getItemType().equals("3 Taco Plate Special")) {
+            taco.chooseShellType();
+        }
 
         order.addTaco(taco);
 
-        System.out.println("Taco added successfully.");
+        System.out.println("Added: " + taco);
     }
 
     public void addDrink() {
