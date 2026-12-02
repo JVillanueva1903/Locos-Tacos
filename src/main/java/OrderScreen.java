@@ -36,18 +36,16 @@ public class OrderScreen {
     }
 
     public void addDrink() {
-        System.out.println("Adding a drink to the order...");
 
-        Drink drink = new Drink(
-                "Medium",
-                "Cola"
-        );
+        Drink drink = new Drink();
+
+        drink.chooseSize();
+        drink.chooseType();
 
         order.addDrink(drink);
 
-        System.out.println("Drink added successfully.");
+        System.out.println("Added: " + drink);
     }
-
     public void addChipsAndSalsa() {
         System.out.println("Adding chips and salsa to the order...");
 
