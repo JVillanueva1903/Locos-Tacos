@@ -2,7 +2,13 @@ import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class Drink {
-    public Drink(String medium, String cola) {
+    public Drink() {
+    }
+
+    public void chooseSize() {
+    }
+
+    public void chooseType() {
     }
 }
 
