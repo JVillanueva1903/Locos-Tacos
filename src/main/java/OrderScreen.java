@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+
 public class OrderScreen {
 
     private Order order;
@@ -49,14 +51,10 @@ public class OrderScreen {
         System.out.println("Added: " + drink);
     }
     public void addChipsAndSalsa() {
-        System.out.println("Adding chips and salsa to the order...");
-
-        ChipsAndSalsa chipsAndSalsa =
-                new ChipsAndSalsa("Mild");
-
-        order.addChipsAndSalsa(chipsAndSalsa);
-
-        System.out.println("Chips and salsa added successfully.");
+        ChipsAndSalsa chips = new ChipsAndSalsa();
+        chips.chooseSalsa();
+        order.addChipsAndSalsa(chips);
+        System.out.println("Added: " + chips.getReceiptLine());
     }
 
     public void checkout() {
