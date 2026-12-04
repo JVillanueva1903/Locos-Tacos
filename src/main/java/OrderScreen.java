@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.util.Scanner;
 
 public class OrderScreen {
 
@@ -22,7 +23,6 @@ public class OrderScreen {
         System.out.println("4. Checkout");
         System.out.println("5. Cancel Order");
     }
-
     public void addTaco() {
 
         Taco taco = new Taco();
@@ -34,6 +34,39 @@ public class OrderScreen {
             taco.chooseShellType();
         }
 
+        Scanner input = new Scanner(System.in);
+
+        String again;
+
+        do {
+
+            Topping topping = new Topping();
+
+            System.out.println("Choose topping type:");
+            System.out.println("1. Cheese");
+            System.out.println("2. Sauce");
+            System.out.println("3. Regular Topping");
+
+            int choice = input.nextInt();
+
+            switch (choice) {
+                case 1:
+                    topping.chooseCheese();
+                    break;
+                case 2:
+                    topping.chooseSauce();
+                    break;
+                case 3:
+                    topping.chooseRegularTopping();
+                    break;
+            }
+
+            taco.addTopping(topping);
+
+            System.out.print("Add another topping? (y/n): ");
+            again = input.next();
+
+        } while (again.equalsIgnoreCase("y"));
         order.addTaco(taco);
 
         System.out.println("Added: " + taco);
