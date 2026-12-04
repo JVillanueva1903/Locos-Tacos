@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Taco {
@@ -8,13 +9,14 @@ public class Taco {
     private String meat;
     private BigDecimal price;
     private boolean specialDeal;
-
+    private ArrayList<Topping> toppings;
     public Taco() {
         itemType = "";
         shellType = "";
         meat = "";
         price = BigDecimal.ZERO;
         specialDeal = false;
+        toppings = new ArrayList<>();
     }
 
     public void chooseItemType() {
@@ -152,20 +154,39 @@ public class Taco {
     public String getMeat() {
         return meat;
     }
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    }
 
+    public ArrayList<Topping> getToppings() {
+        return toppings;
+    }
     @Override
     public String toString() {
 
+        String result;
+
         if (specialDeal) {
-            return itemType
+
+            result = itemType
                     + " | Meat: " + meat
-                    + " | Includes: 3 Hard Shell Tacos, Jalapenos, Cheese"
-                    + " | $" + price;
+                    + " | Includes: 3 Hard Shell Tacos, Jalapenos, Cheese";
+
+        } else {
+
+            result = itemType
+                    + " | Shell: " + shellType
+                    + " | Meat: " + meat;
         }
 
-        return itemType
-                + " | Shell: " + shellType
-                + " | Meat: " + meat
-                + " | $" + price;
-    }
-}
+        if (toppings != null) {
+
+            for (Topping topping : toppings) {
+                result += "\n    - " + topping;
+            }
+        }
+
+        result += " | $" + price;
+
+        return result;
+}}
