@@ -3,6 +3,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Order {
 
@@ -60,67 +62,62 @@ public class Order {
     }
     public void saveReceipt() {
 
-    try {
+        try {
 
-        File folder = new File("receipts");
+            File folder = new File("receipts");
 
-        if (!folder.exists()) {
-            folder.mkdir();
-        }
+            if (!folder.exists()) {
+                folder.mkdir();
+            }
 
-        int orderNumber =
-                folder.listFiles().length + 1;
+            int orderNumber = folder.listFiles().length + 1;
 
-        String fileName =
-                "receipts/order" +
-                        orderNumber +
-                        ".txt";
+            String fileName =
+                    "receipts/order" +
+                            orderNumber +
+                            ".txt";
 
-        FileWriter writer =
-                new FileWriter(fileName);
+            FileWriter writer =
+                    new FileWriter(fileName);
 
-        writer.write("=== LOCOS TACOS RECEIPT ===\n\n");
+            LocalDateTime now = LocalDateTime.now();
 
-        writer.write("TACOS\n");
+            writer.write("=== LOCOS TACOS RECEIPT ===\n");
+            writer.write("Date: " + now + "\n\n");
 
-        for (Taco taco : tacos) {
-            writer.write(
-                    taco.toString() + "\n"
+            writer.write("TACOS\n");
+
+            for (Taco taco : tacos) {
+                writer.write(taco.toString() + "\n");
+            }
+
+            writer.write("\nDRINKS\n");
+
+            for (Drink drink : drinks) {
+                writer.write(drink.toString() + "\n");
+            }
+
+            writer.write("\nCHIPS & SALSA\n");
+
+            for (ChipsAndSalsa item : chips) {
+                writer.write(item.toString() + "\n");
+            }
+
+            writer.write("\n------------------------\n");
+            writer.write("TOTAL: $" + getTotal() + "\n");
+
+            writer.close();
+
+            System.out.println(
+                    "Receipt saved to " +
+                            fileName
+            );
+
+        } catch (IOException e) {
+
+            System.out.println(
+                    "Error saving receipt."
             );
         }
 
-        writer.write("\nDRINKS\n");
-
-        for (Drink drink : drinks) {
-            writer.write(
-                    drink.toString() + "\n"
-            );
-        }
-
-        writer.write("\nCHIPS & SALSA\n");
-
-        for (ChipsAndSalsa item : chips) {
-            writer.write(
-                    item.toString() + "\n"
-            );
-        }
-
-        writer.write(
-                "\nTOTAL: $" +
-                        getTotal() +
-                        "\n"
-        );
-
-        writer.close();
-
-        System.out.println(
-                "Receipt saved to " +
-                        fileName
-        );
-
-    } catch (IOException e) {
-        System.out.println(
-                "Error saving receipt."
-        );
-    }
-}}
+    }}
