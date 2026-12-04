@@ -10,7 +10,7 @@
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-
+This is My Taco store called Locos Tacos and here you are able to order a meal to your liking with a variety of options to choose from the menu screen
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
  
@@ -25,9 +25,9 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--  
--  
-- 
+-  An Order screen for Taco Store
+-  Ability to make various orders
+- All choices made in order screen have a variety options
 
 ## User Stories
 
@@ -113,8 +113,8 @@
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
-- 
--  
+-  Fixes are to have more creativity in the design of the project 
+-   Add a bonus food or drink item 
 
 ## Resources
 
@@ -133,4 +133,4 @@
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you for taking time viewing my presentation 
+- Thank you for taking time viewing my presentation and check out my Taco Store
