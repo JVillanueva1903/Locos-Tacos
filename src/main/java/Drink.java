@@ -10,6 +10,10 @@ public class Drink {
 
     public void chooseType() {
     }
+
+    public BigDecimal getPrice() {
+        return null;
+    }
 }
 
 class drink {
