@@ -2,27 +2,12 @@ import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class Drink {
-    public Drink() {
-    }
-
-    public void chooseSize() {
-    }
-
-    public void chooseType() {
-    }
-
-    public BigDecimal getPrice() {
-        return null;
-    }
-}
-
-class drink {
 
     private String size;
     private String type;
     private BigDecimal price;
 
-    public drink() {
+    public Drink() {
         size = "";
         type = "";
         price = BigDecimal.ZERO;
