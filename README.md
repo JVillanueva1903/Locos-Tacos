@@ -25,7 +25,7 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--  An Order screen for Taco Store
+-  A user-friendly interface 
 -  Ability to make various orders
 - All choices made in order screen have a variety options
 
@@ -35,13 +35,13 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- 
+- A user wants to create a diagram for a project so that the assignment can be started
 
-- 
+- A user wants to create a store in a coding program so that a final prestation can be shown
 
-- 
+- A user wants to have their order for a item tracked so that a proper final result can be printed
 
-- 
+- A user wants to have a store running so that customers can make orders
 
 - 
 
@@ -121,7 +121,7 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--  
+-  https://raymaroun.github.io/yearup-java-fall2026/week-08/index.html#requirements-checklist
 
 ## Author
 
