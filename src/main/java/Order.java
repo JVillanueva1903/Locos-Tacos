@@ -4,13 +4,13 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class order {
+public class Order {
 
     private ArrayList<Taco> tacos;
     private ArrayList<Drink> drinks;
     private ArrayList<ChipsAndSalsa> chips;
 
-    public order() {
+    public Order() {
         tacos = new ArrayList<>();
         drinks = new ArrayList<>();
         chips = new ArrayList<>();
@@ -59,15 +59,10 @@ public class order {
         return total;
     }
     public void saveReceipt() {
-        System.out.println("Receipt saved.");
-    }
-}
-
-public void saveReceipt() {
 
     try {
 
-        File folder = new File("receipts");
+        File folder = new File("receipts.csv");
 
         if (!folder.exists()) {
             folder.mkdir();
@@ -88,7 +83,6 @@ public void saveReceipt() {
 
         writer.write("TACOS\n");
 
-        Taco[] tacos = new Taco[0];
         for (Taco taco : tacos) {
             writer.write(
                     taco.toString() + "\n"
@@ -97,7 +91,6 @@ public void saveReceipt() {
 
         writer.write("\nDRINKS\n");
 
-        Drink[] drinks = new Drink[0];
         for (Drink drink : drinks) {
             writer.write(
                     drink.toString() + "\n"
@@ -106,7 +99,6 @@ public void saveReceipt() {
 
         writer.write("\nCHIPS & SALSA\n");
 
-        ChipsAndSalsa[] chips = new ChipsAndSalsa[0];
         for (ChipsAndSalsa item : chips) {
             writer.write(
                     item.toString() + "\n"
@@ -131,14 +123,4 @@ public void saveReceipt() {
                 "Error saving receipt."
         );
     }
-}
-
-public String getTotal() {
-    return total;
-}
-
-public void setTotal(String total) {
-    this.total = total;
-}
-
-private String total;
+}}

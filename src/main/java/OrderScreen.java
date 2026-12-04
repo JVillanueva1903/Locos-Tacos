@@ -58,11 +58,29 @@ public class OrderScreen {
     }
 
     public void checkout() {
-        System.out.println("\n=== Checkout ===");
 
-        order.displayOrder();
+        System.out.println("\n=== LOCOS TACOS RECEIPT ===");
 
-        System.out.println("Thank you for choosing Locos Tacos!");
+        System.out.println("Tacos:");
+        for (Taco taco : order.getTacos()) {
+            System.out.println(taco);
+        }
+
+        System.out.println("\nDrinks:");
+        for (Drink drink : order.getDrinks()) {
+            System.out.println(drink);
+        }
+
+        System.out.println("\nChips & Salsa:");
+        for (ChipsAndSalsa chips : order.getChips()) {
+            System.out.println(chips);
+        }
+
+        System.out.println("\nTotal: $" + order.getTotal());
+
+        order.saveReceipt();
+
+        System.out.println("\nThank you for choosing Locos Tacos!");
     }
 
     public void cancelOrder() {
