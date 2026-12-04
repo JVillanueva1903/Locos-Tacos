@@ -62,7 +62,7 @@ public class Order {
 
     try {
 
-        File folder = new File("receipts.csv");
+        File folder = new File("receipts");
 
         if (!folder.exists()) {
             folder.mkdir();
