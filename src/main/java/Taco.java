@@ -10,6 +10,7 @@ public class Taco {
     private BigDecimal price;
     private boolean specialDeal;
     private ArrayList<Topping> toppings;
+
     public Taco() {
         itemType = "";
         shellType = "";
