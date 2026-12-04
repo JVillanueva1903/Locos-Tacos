@@ -59,8 +59,8 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ take the code copied from the git and put it in your IntelliJ app
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Run the program and go through each choice
-5. Check results in the printed transaction file created
+4. Run the program and go through each choice of the store
+5. Check results in the Receipts file created
 
 
 
@@ -81,6 +81,10 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
 
 ## Demo
 
+![Main menu](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 035346.png)![Screenshot 2026-12-04 035346.png](images/Screenshot%202026-12-04%20035346.png)
+
+![One feature in action](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 040501.png)![Screenshot 2026-12-04 040501.png](images/Screenshot%202026-12-04%20040501.png)
+![The Result Of Action](C:\Users\bluep\OneDrive\Year Up\Pluralsight\capstones\Locos-Tacos\images\Screenshot 2026-12-04 040501.png)!![Screenshot 2026-12-04 040608.png](images/Screenshot%202026-12-04%20040608.png)
 <!-- Pictures of the app running: the console for a console app, Insomnia or Swagger for an API.
      Screenshots are enough; a GIF is a bonus.
      1. Create a folder named `images` at the project root, next to `pom.xml`.
@@ -98,17 +102,46 @@ This is My Taco store called Locos Tacos and here you are able to order a meal t
 
 
 
-## A piece of code I am proud of
+## A piece of code I am proud of 
 <!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
      or three sentences: what it does and why you chose to write it that way. This is what you show on
-     demo day and what you talk about in an interview. --> 
+     demo day and what you talk about in an interview. -->  
 
 ```java 
+  FileWriter writer =
+                    new FileWriter(fileName);
 
+            LocalDateTime now = LocalDateTime.now();
+
+            writer.write("=== LOCOS TACOS RECEIPT ===\n");
+            writer.write("Date: " + now + "\n\n");
+
+            writer.write("TACOS\n");
+
+            for (Taco taco : tacos) {
+                writer.write(taco.toString() + "\n");
+            }
+
+            writer.write("\nDRINKS\n");
+
+            for (Drink drink : drinks) {
+                writer.write(drink.toString() + "\n");
+            }
+
+            writer.write("\nCHIPS & SALSA\n");
+
+            for (ChipsAndSalsa item : chips) {
+                writer.write(item.toString() + "\n");
+            }
+            
+            writer.write("\n------------------------\n");
+            writer.write("TOTAL: $" + getTotal() + "\n");
+
+            writer.close();
         
         
 ```
-  
+  I am proud of this code because this one code allows the order method to remember both seprate writer methods and track both orders in just one method script.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
